@@ -3,76 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to GitHub</title>
-    <!-- Tailwind CSS Play CDN -->
+    <title>Welcome to GitHub | Training Portal</title>
+    <!-- Tailwind CSS Play CDN (v4) -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Supabase JS Client CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(33, 38, 45, 0.4) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(33, 38, 45, 0.4) 1px, transparent 1px);
+        }
+    </style>
 </head>
-<body class="bg-[#0d1117] text-[#c9d1d9] font-sans min-h-screen flex flex-col justify-between selection:bg-sky-500/30 selection:text-sky-200">
+<body class="bg-[#0d1117] text-[#c9d1d9] font-sans min-h-screen flex flex-col justify-between selection:bg-sky-500/30 selection:text-sky-200 bg-grid relative antialiased">
 
-    <!-- Navbar Minimalist -->
-    <header class="border-b border-[#21262d] bg-[#161b22] px-6 py-4 flex items-center justify-between">
+    <!-- Top Glow Effect -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[350px] bg-radial from-[#1f6feb]/15 via-transparent to-transparent pointer-events-none blur-3xl z-0"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md border-b border-[#21262d] bg-[#161b22]/80 px-6 py-4 flex items-center justify-between">
         <div class="flex items-center space-x-4">
-            <!-- GitHub SVG Logo -->
-            <svg class="text-white fill-current" height="32" viewBox="0 0 16 16" width="32" aria-hidden="true">
+            <svg class="text-white fill-current hover:scale-105 transition-transform duration-200" height="32" viewBox="0 0 16 16" width="32" aria-hidden="true">
                 <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.35 3.12.88.01.47.01.84.01.93 0 .22-.16.47-.55.38A8.013 8.013 0 0 1 0 8c0-4.42 3.58-8 8-8z"></path>
             </svg>
-            <span class="font-semibold text-white tracking-wide">GitHub</span>
+            <span class="font-semibold text-white tracking-wide text-lg hidden sm:inline">Test Project Portal</span>
         </div>
-        <nav class="hidden md:flex space-x-6 text-sm font-medium text-[#8b949e]">
-            <a href="#" class="hover:text-white transition-colors duration-200">Product</a>
-            <a href="#" class="hover:text-white transition-colors duration-200">Solutions</a>
-            <a href="#" class="hover:text-white transition-colors duration-200">Open Source</a>
-            <a href="#" class="hover:text-white transition-colors duration-200">Pricing</a>
+        <nav class="hidden md:flex space-x-8 text-sm font-medium text-[#8b949e]">
+            <a href="#" class="text-white border-b-2 border-[#1f6feb] pb-1 transition-all">Overview</a>
+            <a href="#" class="hover:text-white transition-colors duration-200">Tracks</a>
+            <a href="#" class="hover:text-white transition-colors duration-200">Repositories</a>
         </nav>
-        <div class="flex items-center space-x-3">
-            <button class="px-3 py-1.5 text-sm text-white font-medium hover:text-[#8b949e] transition-colors duration-200">Sign in</button>
-            <button class="px-3 py-1.5 text-sm font-medium text-white bg-[#238636] hover:bg-[#2ea44f] border border-[#2ea44f] rounded-md transition-all duration-200 shadow-xs cursor-pointer">Sign up</button>
+        <div class="flex items-center space-x-4">
+            <span class="text-xs text-[#8b949e] bg-[#21262d] px-2.5 py-1 rounded-md border border-[#30363d] font-mono hidden sm:inline" id="batch-badge">Connecting...</span>
+            <button class="px-4 py-1.5 text-sm font-medium text-white bg-[#238636] hover:bg-[#2ea44f] border border-[#2ea44f] rounded-md transition-all duration-200 shadow-lg cursor-pointer">
+                Dashboard
+            </button>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <main class="max-w-4xl mx-auto px-6 py-20 flex-grow flex flex-col items-center justify-center text-center">
-        <!-- Badge -->
-        <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full text-xs font-medium bg-[#1f6feb]/10 text-[#58a6ff] border border-[#1f6feb]/30 mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#58a6ff] animate-pulse"></span>
-            Where the world builds software
-        </span>
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-6 py-16 flex-grow flex flex-col justify-center relative z-10 w-full">
+        
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-16">
+            <span class="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-full text-xs font-medium bg-[#1f6feb]/10 text-[#58a6ff] border border-[#1f6feb]/30 mb-6 backdrop-blur-sm" id="sync-status">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse" id="status-dot"></span>
+                <span id="status-text">Connecting to Supabase...</span>
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                Welcome to <span class="bg-gradient-to-r from-[#1f6feb] via-[#58a6ff] to-[#bc8cff] bg-clip-text text-transparent">GitHub</span> Training
+            </h1>
+            <p class="text-base sm:text-lg text-[#8b949e] leading-relaxed">
+                Accelerate your developer workflow. Access your live Supabase database modules, master modern tracks, and build the future of software.
+            </p>
+        </section>
 
-        <!-- Main Heading -->
-        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-            Welcome to <span class="bg-gradient-to-r from-[#1f6feb] via-[#58a6ff] to-[#bc8cff] bg-clip-text text-transparent">GitHub</span>
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="text-base md:text-xl text-[#8b949e] max-w-2xl mb-10 leading-relaxed">
-            Millions of developers and companies build, ship, and maintain their software on GitHub—the largest and most advanced development platform in the world.
-        </p>
-
-        <!-- Call to Actions -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-md">
-            <input 
-                type="email" 
-                placeholder="Email address" 
-                class="bg-[#0d1117] border border-[#30363d] focus:border-[#1f6feb] focus:ring-1 focus:ring-[#1f6feb] rounded-md px-4 py-3 text-white placeholder-[#8b949e] w-full text-sm outline-none transition-all duration-200"
-            />
-            <button class="bg-[#238636] hover:bg-[#2ea44f] text-white font-semibold px-6 py-3 rounded-md text-sm whitespace-nowrap transition-all duration-200 shadow-md cursor-pointer">
-                Sign IN for GitHub
-            </button>
-        </div>
+        <!-- Dynamic Training Tracks Grid (Populated by JS) -->
+        <section id="training-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+            <!-- Loading Skelton Cards -->
+            <div class="animate-pulse bg-[#161b22]/40 border border-[#30363d] rounded-xl p-6 h-48"></div>
+            <div class="animate-pulse bg-[#161b22]/40 border border-[#30363d] rounded-xl p-6 h-48"></div>
+        </section>
     </main>
 
-    <!-- Footer Minimialist -->
-    <footer class="border-t border-[#21262d] bg-[#161b22] px-6 py-6 text-center text-xs text-[#8b949e]">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 GitHub, Inc. Built for demonstration.</p>
-            <div class="flex space-x-4">
-                <a href="#" class="hover:text-[#58a6ff] transition-colors">Terms</a>
-                <a href="#" class="hover:text-[#58a6ff] transition-colors">Privacy</a>
-                <a href="#" class="hover:text-[#58a6ff] transition-colors">Docs</a>
-                <a href="#" class="hover:text-[#58a6ff] transition-colors">GitHub Support</a>
+    <!-- Footer -->
+    <footer class="border-t border-[#21262d] bg-[#161b22] px-6 py-6 text-xs text-[#8b949e] relative z-10">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Test Project Training Hub. Powered by Supabase.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-[#58a6ff] transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-[#58a6ff] transition-colors">Privacy Policy</a>
             </div>
         </div>
     </footer>
 
+    <!-- Supabase Integration Logic -->
+    <script>
+        // Your Supabase Credentials
+        const SUPABASE_URL = "https://lheiqwuejmnjforsnmii.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_UixTOhIOJMP0hqK27P6l0Q_5Vcf4IqI";
+
+        // Initialize Supabase Client
+        const supabase = ::supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Predefined styles to iterate accents beautifully for the cards
+        const colorThemes = [
+            { text: 'text-[#58a6ff]', border: 'hover:border-[#1f6feb]/50', shadow: 'hover:shadow-[#1f6feb]/5', badge: 'bg-sky-500/10 text-sky-400 border-sky-500/20', tag: 'Core' },
+            { text: 'text-[#bc8cff]', border: 'hover:border-[#bc8cff]/50', shadow: 'hover:shadow-[#bc8cff]/5', badge: 'bg-[#bc8cff]/10 text-[#bc8cff] border-[#bc8cff]/20', tag: 'Database' },
+            { text: 'text-[#56d364]', border: 'hover:border-[#2ea44f]/50', shadow: 'hover:shadow-[#2ea44f]/5', badge: 'bg-[#2ea44f]/10 text-[#56d364] border-[#2ea44f]/20', tag: 'Fullstack' },
+            { text: 'text-[#ff7b72]', border: 'hover:border-[#ff7b72]/50', shadow: 'hover:shadow-[#ff7b72]/5', badge: 'bg-[#ff7b72]/10 text-[#ff7b72] border-[#ff7b72]/20', tag: 'Security' }
+        ];
+
+        async function fetchTrainingTracks() {
+            const gridContainer = document.getElementById('training-grid');
+            const syncStatus = document.getElementById('sync-status');
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+            const batchBadge = document.getElementById('batch-badge');
+
+            try {
+                // Fetch rows from your Supabase table 'training_batches'
+                const { data, error } = await supabase
+                    .from('training_batches')
+                    .select('*');
+
+                if (error) throw error;
+
+                if (data && data.length > 0) {
+                    // Update header badge with the batch name from database
+                    batchBadge.innerText = data[0].batch_name || 'Batch Alpha';
+
+                    // Clear loading skeletons
+                    gridContainer.innerHTML = '';
+
+                    // Generate cards dynamically
+                    data.forEach((track, index) => {
+                        const theme = colorThemes[index % colorThemes.length];
+                        
+                        const cardHTML = `
+                            <div class="group relative bg-[#161b22]/70 border border-[#30363d] ${theme.border} rounded-xl p-6 transition-all duration-300 backdrop-blur-xs flex flex-col justify-between hover:shadow-xl ${theme.shadow}">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span class="text-xs font-mono text-[#8b949e]">Module 0${index + 1}</span>
+                                        <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider rounded-md uppercase ${theme.badge}">${theme.tag}</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-white mb-2 group-hover:${theme.text} transition-colors">${track.training_title}</h3>
+                                    <p class="text-sm text-[#8b949e] mb-6">Click launch below to access your dynamic training portal assets directly synced from Supabase storage.</p>
+                                </div>
+                                <a href="${track.training_link}" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold ${theme.text} hover:text-white transition-colors group/link w-fit">
+                                    Launch Track
+                                    <svg class="w-4 h-4 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                </a>
+                            </div>
+                        `;
+                        gridContainer.innerHTML += cardHTML;
+                    });
+
+                    // Update sync indicator to Success
+                    statusDot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+                    statusText.innerText = "Supabase Live Connected";
+                } else {
+                    gridContainer.innerHTML = `<p class="text-[#8b949e] text-center col-span-2 py-8">Connected to Supabase, but no training modules were found in the table.</p>`;
+                }
+
+            } catch (err) {
+                console.error("Supabase Error:", err.message);
+                statusDot.className = "w-2 h-2 rounded-full bg-rose-500";
+                statusText.innerText = "Connection Failed";
+                batchBadge.innerText = "Offline";
+                gridContainer.innerHTML = `
+                    <div class="col-span-2 border border-rose-500/20 bg-rose-500/5 text-rose-400 p-4 rounded-lg text-center text-sm">
+                        Failed to load tracks: ${err.message}. Make sure your table "training_batches" exists and RLS allows public select.
+                    </div>
+                `;
+            }
+        }
+
+        // Run fetch on load
+        document.addEventListener('DOMContentLoaded', fetchTrainingTracks);
+    </script>
 </body>
 </html>
