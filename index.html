@@ -62,7 +62,7 @@
 
         <!-- Dynamic Training Tracks Grid (Populated by JS) -->
         <section id="training-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-            <!-- Loading Skelton Cards -->
+            <!-- Loading Skeleton Cards -->
             <div class="animate-pulse bg-[#161b22]/40 border border-[#30363d] rounded-xl p-6 h-48"></div>
             <div class="animate-pulse bg-[#161b22]/40 border border-[#30363d] rounded-xl p-6 h-48"></div>
         </section>
@@ -85,8 +85,8 @@
         const SUPABASE_URL = "https://lheiqwuejmnjforsnmii.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_UixTOhIOJMP0hqK27P6l0Q_5Vcf4IqI";
 
-        // Initialize Supabase Client
-        const supabase = ::supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // Initialize Supabase Client (Fixed syntax error here)
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // Predefined styles to iterate accents beautifully for the cards
         const colorThemes = [
